@@ -5,12 +5,28 @@ from random import randint as rand
 
 class Block:
     blockies = json.load(open("Tetris/blockies.json", "r"))
-    def __init__(self, x, y, activated = False, block_size = 24, coord = (25, 80, 25+10*24, 80+18*24)):
+    def __init__(self, x, y, activated = False, block_size = 24, coord = (25, 80, 25+10*24, 80+18*24), frequency = [0,0,0,0,0,0,0]):
         self.x = x
         self.y = y
         self.coord = coord
         self.block_size = block_size
-        self.picked = rand(0, len(self.blockies)-1)
+        sum = 0
+        mnm = min(frequency)
+        for f in frequency:
+            if f > mnm+2:
+                sum += 0
+            else:
+                sum += 106**(2-(f-mnm))
+        pos = rand(0, sum-1)
+        self.picked = 0
+        for f in frequency:
+            x = 106**(2-(f-mnm))
+            if f > mnm+2:
+                x = 0
+            if pos < x:
+                break
+            pos -= x
+            self.picked += 1
         self.name = self.blockies[self.picked]["name"]
         self.color = self.blockies[self.picked]["color"]
         self.form = self.blockies[self.picked]["form"]
